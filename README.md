@@ -2,7 +2,7 @@
 
 # MMIF Datasets
 
-<a href="https://mmifusion.github.io/Datasets/"><img src="docs/assets/website-button-charcoal.svg" alt="访问数据集网站" width="196" height="40"></a>
+<a href="https://mmifusion.github.io/datasets.html"><img src="docs/assets/website-button-charcoal.svg" alt="访问数据集网站" width="196" height="40"></a>
 &nbsp;&nbsp;
 <a href="https://mp.weixin.qq.com/s/ygUEl8rsOwjVFrlY5kdRDw"><img src="docs/assets/wechat-button-forest.svg" alt="微信公众号原文" width="196" height="40"></a>
 
@@ -10,13 +10,15 @@
 
 A curated collection of datasets and benchmarks for image fusion and multimodal perception.
 
-**[浏览网站 ↗](https://mmifusion.github.io/Datasets/) · [完整目录](docs/CATALOG.md) · [补充与勘误](https://github.com/MMIFusion/Datasets/issues) · [论文库](https://github.com/MMIFusion/ImageFusion)**
+**[浏览主站数据资源 ↗](https://mmifusion.github.io/datasets.html) · [历史目录](docs/CATALOG.md) · [补充与勘误](https://github.com/MMIFusion/MMIFusion.github.io/issues) · [论文库](https://github.com/MMIFusion/ImageFusion)**
 
 111 项资源 · 6 大方向 · 16 组任务
 
 作者：汐萌、囗〇 ｜ 公众号「多模态信息融合」
 
 </div>
+
+数据资源已完整整合到 [MMIFusion 主站](https://mmifusion.github.io/datasets.html)，统一导航与页面风格。本仓库保留整合时的 111 项资料、原图与来源存档；后续内容在 [主站仓库](https://github.com/MMIFusion/MMIFusion.github.io) 维护。旧 `/Datasets/` 地址及 `#dataset=…` 条目链接会自动进入主站。
 
 ## 资源范围
 
@@ -40,10 +42,10 @@ A curated collection of datasets and benchmarks for image fusion and multimodal 
 
 ## 通过 Issue 补充数据集或勘误
 
-1. 登录 GitHub，在网站和 [已有 Issues](https://github.com/MMIFusion/Datasets/issues) 中搜索数据集名称，确认是否已收录或有人提交。
-2. 点击 [新建 Issue](https://github.com/MMIFusion/Datasets/issues/new)，按下方格式填写标题与正文。
+1. 登录 GitHub，在网站和 [已有 Issues](https://github.com/MMIFusion/MMIFusion.github.io/issues) 中搜索数据集名称，确认是否已收录或有人提交。
+2. 点击 [新建 Issue](https://github.com/MMIFusion/MMIFusion.github.io/issues/new)，按下方格式填写标题与正文；也可使用主站的 [资源投稿表单](https://mmifusion.github.io/contribute.html?type=数据集) 生成内容。
 3. 将示例图拖入正文，等待上传完成，保留生成的图片链接，并注明图片来源。
-4. 点击 **Submit new issue** 提交。维护者核对后将条目、插图与目录同步到仓库及网站；需要补充材料时会在原 Issue 中回复。
+4. 点击 **Submit new issue** 提交。维护者核对后将条目和插图更新到主站仓库及网站；需要补充材料时会在原 Issue 中回复。本仓库已有的 Issues 仍保留，不会被删除。
 
 ### 新增数据集
 
@@ -106,27 +108,21 @@ A curated collection of datasets and benchmarks for image fusion and multimodal 
 
 ## 网站
 
-以学术项目主页的简洁排版组织内容，支持全文搜索、六大方向筛选、细分任务筛选、名称与年份排序、完整介绍弹窗、原图查看和独立条目链接。兼容桌面与手机。无需框架或构建依赖，GitHub Pages 从 `main` 分支的 `/docs` 发布。
+主站数据资源页支持全文搜索、六大方向筛选、细分任务筛选、名称与年份排序、完整介绍弹窗、原图查看和独立条目链接，兼容桌面与手机。论文阅读、数据资源、评估指标等栏目共用主站导航与组件。
 
-## 本地预览
+本仓库的 GitHub Pages 仍从 `main` 分支的 `/docs` 发布，负责旧地址兼容及历史原图访问。
 
-```sh
-python3 -m http.server 8765 --directory docs
-```
+## 内容维护与本地预览
 
-在浏览器访问 `http://localhost:8765`。页面通过 HTTP 读取 JSON，请使用本地服务预览。
-
-## 内容维护
-
-项目内容统一放在 `docs/`，包括网站、资源目录、原始材料与维护脚本。详见 [目录结构与维护说明](docs/README.md)。
-
-更新 `docs/data/datasets.json` 后，在仓库根目录运行：
+日常编辑与预览请使用 [主站仓库的数据资源维护说明](https://github.com/MMIFusion/MMIFusion.github.io/blob/main/docs/DATASETS.md)。在主站仓库运行：
 
 ```sh
-python3 docs/scripts/build_catalog.py
+python3 scripts/build.py
+python3 scripts/check.py
+python3 -m http.server 8765
 ```
 
-首次发布：仓库 Settings → Pages → Deploy from a branch → `main` → `/docs` → Save。
+访问 `http://localhost:8765/datasets.html`。本仓库的 `docs/data/datasets.json` 和 `docs/CATALOG.md` 作为整合时的历史快照保留，不再作为网站日常维护入口。归档结构与工具见 [目录说明](docs/README.md)。
 
 ## License
 
